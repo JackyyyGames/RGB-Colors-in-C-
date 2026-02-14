@@ -1,0 +1,26 @@
+name: Build and Run C# Project
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore workspace.sln
+
+      - name: Build
+        run: dotnet build workspace.sln --configuration Release --no-restore
+
+      - name: Run Program
+        run: dotnet run --project program00/program00.csproj
